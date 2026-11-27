@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus_jakarta_sans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains_mono.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --pos-primary: #1E40AF;
+  --pos-on-primary: #FFFFFF;
+  --pos-primary-container: #DBEAFE;
+  --pos-on-primary-container: #172554;
+
+  --pos-secondary: #B45309;
+  --pos-on-secondary: #FFFFFF;
+  --pos-secondary-container: #FEF3C7;
+  --pos-on-secondary-container: #78350F;
+
+  --pos-tertiary: #0F766E;
+  --pos-on-tertiary: #FFFFFF;
+  --pos-tertiary-container: #CCFBF1;
+  --pos-on-tertiary-container: #134E4A;
+
+  --pos-bg: #F4F6FA;
+  --pos-on-bg: #0F172A;
+
+  --pos-surface: #FFFFFF;
+  --pos-on-surface: #0F172A;
+  --pos-surface-variant: #EEF2F7;
+  --pos-on-surface-variant: #475569;
+  --pos-surface-container: #F1F5F9;
+  --pos-surface-container-high: #E8EEF5;
+
+  --pos-outline: #CBD5E1;
+  --pos-outline-variant: #E2E8F0;
+
+  --pos-error: #B91C1C;
+  --pos-on-error: #FFFFFF;
+  --pos-error-container: #FEE2E2;
+  --pos-on-error-container: #7F1D1D;
+
+  --pos-success: #15803D;
+  --pos-success-container: #DCFCE7;
+  --pos-warning: #B45309;
+  --pos-warning-container: #FEF3C7;
+}
+
+.dark {
+  --pos-primary: #60A5FA;
+  --pos-on-primary: #0B1F4D;
+  --pos-primary-container: #1E3A8A;
+  --pos-on-primary-container: #DBEAFE;
+
+  --pos-secondary: #FBBF24;
+  --pos-on-secondary: #451A03;
+  --pos-secondary-container: #78350F;
+  --pos-on-secondary-container: #FEF3C7;
+
+  --pos-tertiary: #2DD4BF;
+  --pos-on-tertiary: #042F2E;
+  --pos-tertiary-container: #115E59;
+  --pos-on-tertiary-container: #CCFBF1;
+
+  --pos-bg: #0B1120;
+  --pos-on-bg: #F8FAFC;
+
+  --pos-surface: #111827;
+  --pos-on-surface: #F8FAFC;
+  --pos-surface-variant: #1E293B;
+  --pos-on-surface-variant: #94A3B8;
+  --pos-surface-container: #162032;
+  --pos-surface-container-high: #1E293B;
+
+  --pos-outline: #334155;
+  --pos-outline-variant: #1E293B;
+
+  --pos-error: #F87171;
+  --pos-on-error: #450A0A;
+  --pos-error-container: #7F1D1D;
+  --pos-on-error-container: #FEE2E2;
+
+  --pos-success: #4ADE80;
+  --pos-success-container: #14532D;
+  --pos-warning: #FBBF24;
+  --pos-warning-container: #78350F;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--pos-bg);
+    color: var(--pos-on-surface);
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pos-outline);
+  border-radius: 9999px;
+}
+
+/* Print stylesheet for A6 / A5 Invoice */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #adimba-printable-invoice,
+  #adimba-printable-invoice * {
+    visibility: visible !important;
+  }
+  #adimba-printable-invoice {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 8mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .print-a6 #adimba-printable-invoice {
+    width: 105mm !important;
+  }
+  .print-a5 #adimba-printable-invoice {
+    width: 148mm !important;
+  }
+}

@@ -1,22 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ADIMBA — POS Retail Offline (Web)
 
-# Run and deploy your AI Studio app
+Aplikasi Point of Sale (POS) untuk UMKM retail yang bekerja **100% offline-first** di browser menggunakan React, TypeScript, Vite, dan Tailwind CSS dengan penyimpanan lokal (`localStorage`).
 
-This contains everything you need to run your app locally.
+## Fitur Utama
 
-View your app in AI Studio: https://ai.studio/apps/7f35b5f4-a63a-4be7-94a3-2ddec5392451
+- **Autentikasi & Role-Based Access Control (RBAC)**
+  - **Admin** (`admin` / PIN `1234`): Akses penuh ke seluruh modul, pengaturan toko, kategori & warna unik, daftar kasir, kotak masuk notifikasi, transaksi lampau, dan laporan laba rugi.
+  - **Kasir** (`kasir` / PIN `1234`): Akses Kasir, Pelanggan & Kasbon, Pengeluaran, Riwayat (batal transaksi atau edit/hapus Kasbon), serta melihat katalog produk.
+  - **SO / Gudang** (`so` / PIN `1234`): Manajemen Produk, penyesuaian stok cepat, import/export Excel `.xlsx`, dan Pembelian / Restock.
+- **Kasir Cepat & Multi-Satuan**
+  - Pencarian produk/SKU, filter kategori berwarna, konversi stok multi-satuan (termasuk satuan pecahan), keranjang & pembayaran 2 langkah.
+  - Diskon nominal manual atau **Tanpa Persenan (9%)** yang dibulatkan ke bawah (kelipatan Rp 5.000 untuk belanja ≤ Rp 1.000.000 atau Rp 10.000 di atasnya).
+  - Metode bayar: **Tunai** (nominal cepat & hitung kembalian), **QRIS**, **e-Wallet**, **Transfer Bank**, dan **Kasbon (Hutang)** untuk pelanggan terdaftar.
+- **Struk Digital & Cetak Nota A6 / A5**
+  - Tabel struk 4 kolom (`Nama Barang | Qty | Harga | Total`), watermark diagonal **BELUM BAYAR / KASBON** atau **DIBATALKAN**, cetak A6/A5 via browser print stylesheet, salin/bagikan teks struk, dan salin item nota ke keranjang.
+- **Manajemen Produk, Excel `.xlsx`, Pelanggan, Pembelian & Laporan**
+  - Import/export katalog produk `.xlsx` dengan dukungan multi-satuan dan stok desimal.
+  - Buku pelanggan & pelunasan kasbon, catatan pengeluaran operasional, restock pembelian dengan bukti foto faktur, serta analitik omzet, HPP, laba kotor, laba bersih, metode bayar, dan 5 produk terlaris.
 
-## Run Locally
+## Menjalankan Secara Lokal
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+```bash
+npm install
+npm run dev
+```
 
+Build produksi & validasi:
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+```bash
+npm run lint
+npm run build
+```

@@ -1,19 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ADIMBA</string>
-    <string name="brand_tagline">POS Retail Offline</string>
-    <string name="offline_badge_label">Offline Aktif</string>
-
-    <string name="nav_kasir">Kasir</string>
-    <string name="nav_produk">Produk</string>
-    <string name="nav_riwayat">Riwayat</string>
-    <string name="nav_laporan">Laporan</string>
-
-    <string name="settings_store_title">Profil Toko &amp; Tampilan</string>
-    <string name="search_products_hint">Cari nama produk atau SKU…</string>
-    <string name="search_receipts_hint">Cari no. faktur atau pelanggan…</string>
-    <string name="pay_and_save">Bayar &amp; Simpan</string>
-    <string name="share_receipt">Bagikan Faktur</string>
-    <string name="new_transaction">Transaksi Baru</string>
-    <string name="add_product">Tambah Produk</string>
-    <string name="load_sample_catalog">Muat Contoh Produk Retail</string>
 </resources>
