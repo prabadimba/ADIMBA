@@ -1,0 +1,6 @@
+{
+  "name": "ADIMBA",
+  "description": "Aplikasi Point of Sale (POS) sederhana yang bekerja 100% offline-first dengan manajemen produk, kasir cepat, struk digital, dan laporan penjualan lokal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
